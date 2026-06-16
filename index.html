@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>JAMB CBT Practice</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+header {
+    background: #006400;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.timer {
+    font-weight: bold;
+    font-size: 18px;
+    color: #ffeb3b;
+    margin-top: 8px;
+}
+
+.container {
+    display: flex;
+    height: calc(100vh - 80px);
+}
+
+#navPanel {
+    width: 22%;
+    background: white;
+    overflow-y: auto;
+    padding: 12px;
+    border-right: 2px solid #ddd;
+}
+
+#navPanel h4 {
+    margin: 5px 0 10px 0;
+    color: #006400;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+#navPanel button {
+    width: 42px;
+    height: 38px;
+    margin: 3px;
+    border: none;
+    background: #e9ecef;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+#navPanel button:hover {
+    background: #ced4da;
+}
+
+#navPanel button.answered {
+    background: #28a745;
+    color: white;
+}
+
+#navPanel button.current {
+    background: #006400;
+    color: white;
+    border: 2px solid #ffc107;
+    box-shadow: 0 0 5px rgba(0,100,0,0.3);
+}
+
+#navPanel button.review {
+    background: #ffc107;
+    color: #333;
+}
+
+.subject-section {
+    margin-bottom: 15px;
+}
+
+.subject-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+    display: block;
+}
+
+#main {
+    width: 78%;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.question-box {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.question-box b {
+    color: #006400;
+    font-size: 16px;
+}
+
+.question-text {
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 15px 0;
+    color: #333;
+}
+
+.option {
+    margin: 10px 0;
+    padding: 14px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #e0e0e0;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+}
+
+.option:hover {
+    background: #e8f5e9;
+    border-color: #28a745;
+}
+
+.option.selected {
+    background: #d4edda;
+    border-left: 5px solid #28a745;
+    border-color: #28a745;
+}
+
+.option input {
+    margin-right: 12px;
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
+.option-label {
+    font-weight: bold;
+    color: #006400;
+    margin-right: 8px;
+    min-width: 25px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.controls button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.controls button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.startBtn { background: #007bff; color: white; }
+.submitBtn { background: #dc3545; color: white; }
+.nextBtn { background: #28a745; color: white; }
+.prevBtn { background: #ffc107; color: #333; }
+.reviewBtn { background: #6c757d; color: white; }
+.subjectBtn { background: #17a2b8; color: white; }
+.finishBtn { background: #fd7e14; color: white; }
+
+.subject-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.subject-tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    background: #e9ecef;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.subject-tab:hover {
+    background: #dee2e6;
+}
+
+.subject-tab.active {
+    background: #006400;
+    color: white;
+    border-bottom: 3px solid #ffc107;
+}
+
+.subject-tab.completed {
+    background: #28a745;
+    color: white;
+}
+
+.subject-progress {
+    font-size: 12px;
+    color: #666;
+    margin-left: 10px;
+}
+
+#setup {
+    text-align: center;
+    padding: 50px 30px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#setup h3 {
+    color: #006400;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.setup-subjects {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.subject-card {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    min-width: 140px;
+}
+
+.subject-card:hover {
+    border-color: #006400;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,100,0,0.2);
+}
+
+.subject-card.selected {
+    border-color: #006400;
+    background: #e8f5e9;
+}
+
+.subject-card h4 {
+    margin: 0 0 8px 0;
+    color: #006400;
+    font-size: 16px;
+}
+
+.subject-card p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.order-controls {
+    margin: 20px 0;
+}
+
+.order-controls button {
+    padding: 8px 16px;
+    margin: 5px;
+    border: 1px solid #006400;
+    background: white;
+    color: #006400;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.order-controls button:hover {
+    background: #006400;
+    color: white;
+}
+
+.selected-order {
+    background: #006400 !important;
+    color: white !important;
+}
+
+.start-big-btn {
+    padding: 15px 50px !important;
+    font-size: 18px !important;
+    margin-top: 20px !important;
+}
+
+.subject-info {
+    background: #e8f5e9;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border-left: 4px solid #006400;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.subject-info h3 {
+    margin: 0;
+    color: #006400;
+    font-size: 18px;
+}
+
+.subject-info .progress-text {
+    color: #666;
+    font-size: 14px;
+}
+
+.finish-subject-btn {
+    background: #fd7e14 !important;
+    color: white !important;
+}
+
+.result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.result-box {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.result-box h2 {
+    color: #006400;
+    margin-bottom: 20px;
+}
+
+.score-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: #28a745;
+    margin: 20px 0;
+}
+
+.breakdown-table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+.breakdown-table th, .breakdown-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.breakdown-table th {
+    background: #006400;
+    color: white;
+}
+
+.breakdown-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.subject-complete-badge {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    #navPanel {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+    }
+    #main {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>JAMB CBT Practice Examination</h2>
+<div class="timer">Time Left: <span id="time">120:00</span></div>
+</header>
+
+<!-- SETUP SCREEN -->
+<div id="setup">
+<h3>Choose Your Subject Order</h3>
+<p style="color:#666; margin-bottom:25px;">Click subjects to select them, then arrange the order you want to answer them</p>
+
+<div class="setup-subjects" id="subjectSelection">
+    <div class="subject-card" data-subject="Mathematics" onclick="toggleSubject(this)">
+        <h4>Mathematics</h4>
+        <p>50 Questions</p>
+    </div>
+    <div class="subject-card" data-subject="Physics" onclick="toggleSubject(this)">
+        <h4>Physics</h4>
+        <p>50 Questions</p>
+    </div>
+    <div class="subject-card" data-subject="English" onclick="toggleSubject(this)">
+        <h4>English</h4>
+        <p>50 Questions</p>
+    </div>
+    <div class="subject-card" data-subject="Chemistry" onclick="toggleSubject(this)">
+        <h4>Chemistry</h4>
+        <p>50 Questions</p>
+    </div>
+</div>
+
+<div id="orderSection" style="display:none;">
+    <h4 style="color:#006400; margin:20px 0 10px 0;">Selected Order:</h4>
+    <div id="selectedOrder" style="font-size:16px; color:#333; min-height:30px; margin:10px 0;"></div>
+    <div class="order-controls">
+        <button onclick="clearOrder()">Clear Selection</button>
+        <button onclick="useDefaultOrder()">Use Default Order</button>
+    </div>
+</div>
+
+<button class="startBtn start-big-btn" onclick="startExam()" id="startBtn" disabled>Start Exam</button>
+</div>
+
+<!-- EXAM SCREEN -->
+<div class="container" style="display:none;" id="examContainer">
+
+<div id="navPanel">
+    <div id="navContent"></div>
+</div>
+
+<div id="main">
+    <!-- Subject Tabs -->
+    <div class="subject-tabs" id="subjectTabs"></div>
+
+    <!-- Subject Info Bar -->
+    <div class="subject-info" id="subjectInfo">
+        <h3 id="currentSubjectName">Mathematics</h3>
+        <span class="progress-text" id="subjectProgress">Question 1 of 50</span>
+    </div>
+
+    <div id="questionArea"></div>
+
+    <div class="controls">
+        <button class="prevBtn" onclick="prevQuestion()">Previous</button>
+        <button class="nextBtn" onclick="nextQuestion()">Next Question</button>
+        <button class="reviewBtn" onclick="markForReview()">Mark for Review</button>
+        <button class="finishBtn" onclick="finishSubject()" id="finishSubjectBtn">Finish Subject</button>
+        <button class="submitBtn" onclick="submitExam()" id="submitExamBtn" style="display:none;">Submit Exam</button>
+    </div>
+</div>
+</div>
+
+<script>
+
+// ===================== QUESTION BANKS =====================
+
+const mathQuestions = [
+    {question:"If log₁₀2 = 0.3010 and log₁₀3 = 0.4771, evaluate log₁₀1.5",options:["0.1761","0.3010","0.4771","0.7781"],answer:0},
+    {question:"Simplify: (2⁻¹ × 4²) ÷ 8⁻¹",options:["8","16","32","64"],answer:1},
+    {question:"Find the value of x if 3^(2x) = 81",options:["1","2","3","4"],answer:1},
+    {question:"The sum of the interior angles of a hexagon is",options:["720°","540°","360°","180°"],answer:0},
+    {question:"If sin θ = 3/5 and θ is acute, find tan θ",options:["3/4","4/3","5/3","3/5"],answer:0},
+    {question:"Differentiate y = x³ + 2x² - 5x + 1 with respect to x",options:["3x² + 4x - 5","3x² + 2x - 5","x² + 4x - 5","3x² + 4x + 5"],answer:0},
+    {question:"Evaluate ∫(2x + 3)dx",options:["x² + 3x + C","2x² + 3x + C","x² + C","2x² + C"],answer:0},
+    {question:"Find the equation of the line passing through (2, 3) with gradient 2",options:["y = 2x - 1","y = 2x + 1","y = 2x - 7","y = x + 1"],answer:0},
+    {question:"The nth term of the sequence 2, 5, 8, 11, ... is",options:["3n - 1","3n + 1","2n + 1","n + 3"],answer:0},
+    {question:"Find the mean of the numbers 4, 6, 8, 10, 12",options:["6","7","8","9"],answer:2},
+    {question:"If a:b = 2:3 and b:c = 4:5, find a:c",options:["2:5","8:15","3:5","6:10"],answer:1},
+    {question:"Solve for x: 2x + 5 = 3x - 2",options:["3","5","7","-7"],answer:2},
+    {question:"Factorize completely: x² - 5x + 6",options:["(x-2)(x-3)","(x+2)(x+3)","(x-1)(x-6)","(x+1)(x-6)"],answer:0},
+    {question:"The radius of a circle is 7cm. Find its area (take π = 22/7)",options:["44cm²","77cm²","154cm²","308cm²"],answer:2},
+    {question:"Find the median of 3, 1, 7, 5, 9, 2, 8",options:["4","5","6","7"],answer:1},
+    {question:"Simplify: √(50) - √(18)",options:["2√2","3√2","4√2","5√2"],answer:0},
+    {question:"If f(x) = 2x² - 3x + 1, find f(2)",options:["1","3","5","7"],answer:1},
+    {question:"A bag contains 3 red and 2 blue balls. Find the probability of picking a red ball",options:["1/5","2/5","3/5","4/5"],answer:2},
+    {question:"Find the distance between points A(1, 2) and B(4, 6)",options:["3","4","5","6"],answer:2},
+    {question:"Solve: x² - 4x - 5 = 0",options:["x = -1 or 5","x = 1 or -5","x = -1 or -5","x = 1 or 5"],answer:0},
+    {question:"The gradient of the curve y = x² at x = 3 is",options:["3","6","9","12"],answer:1},
+    {question:"Find the sum of the first 10 terms of the AP: 2, 5, 8, ...",options:["145","155","165","175"],answer:1},
+    {question:"If tan θ = 4/3 and θ is reflex, find sin θ",options:["3/5","-3/5","4/5","-4/5"],answer:1},
+    {question:"Evaluate: ₅C₃",options:["5","10","15","20"],answer:1},
+    {question:"Find the value of x if |x - 3| = 5",options:["-2 or 8","2 or 8","-2 or -8","2 or -8"],answer:0},
+    {question:"The volume of a sphere with radius 3cm is (V = 4/3 πr³, π = 22/7)",options:["792/7 cm³","792/21 cm³","264/7 cm³","88/7 cm³"],answer:0},
+    {question:"If y = e^(2x), find dy/dx",options:["e^(2x)","2e^(2x)","2e^x","e^x"],answer:1},
+    {question:"Find the range of the data: 12, 8, 15, 20, 5, 10",options:["5","10","15","20"],answer:2},
+    {question:"Solve the inequality: 2x - 5 < 3",options:["x < 4","x > 4","x < 1","x > 1"],answer:0},
+    {question:"Find the coordinates of the midpoint of the line joining (2, 4) and (6, 8)",options:["(4, 6)","(3, 4)","(4, 4)","(6, 6)"],answer:0},
+    {question:"If log₅x = 3, find x",options:["15","25","75","125"],answer:3},
+    {question:"Simplify: (x² - 9)/(x + 3)",options:["x - 3","x + 3","x - 9","x + 9"],answer:0},
+    {question:"Find the area of a triangle with base 8cm and height 5cm",options:["20cm²","40cm²","10cm²","16cm²"],answer:0},
+    {question:"The sum of the first n terms of a GP is given by Sₙ = a(rⁿ - 1)/(r - 1). If a = 2, r = 3, find S₄",options:["40","80","120","160"],answer:1},
+    {question:"Find the value of sin 150°",options:["1/2","-1/2","√3/2","-√3/2"],answer:0},
+    {question:"If the probability of an event A is 0.3, find the probability of not A",options:["0.3","0.5","0.7","0.9"],answer:2},
+    {question:"Find the equation of the circle with center (0, 0) and radius 5",options:["x² + y² = 5","x² + y² = 10","x² + y² = 25","x² + y² = 50"],answer:2},
+    {question:"Differentiate y = ln(x) with respect to x",options:["1/x","x","ln(x)","e^x"],answer:0},
+    {question:"Find the mode of: 2, 3, 3, 4, 5, 5, 5, 6, 7",options:["3","4","5","6"],answer:2},
+    {question:"Solve: 3^(x+1) = 27",options:["x = 1","x = 2","x = 3","x = 4"],answer:1},
+    {question:"Find the perimeter of a rectangle with length 12cm and width 8cm",options:["20cm","32cm","40cm","96cm"],answer:2},
+    {question:"If f(x) = x² and g(x) = x + 1, find (f∘g)(x)",options:["x² + 1","(x+1)²","x² + x","x + 1"],answer:1},
+    {question:"Evaluate: lim(x→2) (x² - 4)/(x - 2)",options:["0","2","4","undefined"],answer:2},
+    {question:"Find the standard deviation of 2, 4, 6, 8, 10",options:["2√2","2√5","√8","√10"],answer:0},
+    {question:"Solve the simultaneous equations: x + y = 5, x - y = 1",options:["x=3, y=2","x=2, y=3","x=4, y=1","x=1, y=4"],answer:0},
+    {question:"Find the value of cos²30° + sin²30°",options:["0","1/2","1","√3/2"],answer:2},
+    {question:"The diagonal of a square with side 6cm is",options:["6cm","6√2cm","12cm","12√2cm"],answer:1},
+    {question:"If a = 2i + 3j and b = i - 2j, find a + b",options:["3i + j","3i - j","i + 5j","3i + 5j"],answer:0},
+    {question:"Find the value of x for which the matrix [[x, 2], [3, x]] is singular",options:["±√6","±√5","±2","±3"],answer:0},
+    {question:"The sum of the exterior angles of any polygon is",options:["180°","360°","540°","720°"],answer:1},
+    {question:"Find the inverse of the function f(x) = 2x + 3",options:["(x-3)/2","(x+3)/2","2x-3","2x+3"],answer:0},
+    {question:"Evaluate: ∫₀² (3x² + 2x)dx",options:["8","12","16","20"],answer:1},
+    {question:"A die is thrown once. Find the probability of getting an even number",options:["1/6","1/3","1/2","2/3"],answer:2}
+];
+
+const physicsQuestions = [
+    {question:"The SI unit of force is",options:["Joule","Newton","Watt","Pascal"],answer:1},
+    {question:"A body moving with uniform velocity has",options:["zero acceleration","constant acceleration","increasing acceleration","decreasing acceleration"],answer:0},
+    {question:"The law of conservation of energy states that",options:["energy can be created","energy can be destroyed","energy cannot be created or destroyed","energy is always lost"],answer:2},
+    {question:"The speed of light in vacuum is approximately",options:["3 × 10⁶ m/s","3 × 10⁷ m/s","3 × 10⁸ m/s","3 × 10⁹ m/s"],answer:2},
+    {question:"Ohm's law states that",options:["V = IR","I = VR","R = VI","V = I/R"],answer:0},
+    {question:"The unit of electrical resistance is",options:["Volt","Ampere","Ohm","Watt"],answer:2},
+    {question:"A convex lens is also called a",options:["diverging lens","converging lens","plano-concave lens","cylindrical lens"],answer:1},
+    {question:"The frequency of a wave is measured in",options:["meters","seconds","Hertz","Newtons"],answer:2},
+    {question:" Boyle's law states that for a fixed mass of gas at constant temperature",options:["P ∝ T","V ∝ T","P ∝ 1/V","P ∝ V"],answer:2},
+    {question:"The acceleration due to gravity on Earth is approximately",options:["8.8 m/s²","9.8 m/s²","10.8 m/s²","11.8 m/s²"],answer:1},
+    {question:"Kinetic energy is given by the formula",options:["mgh","½mv²","mv","m²v"],answer:1},
+    {question:"The principle of flotation states that a floating body displaces",options:["its own volume of fluid","its own weight of fluid","its own mass of fluid","half its weight of fluid"],answer:1},
+    {question:"A transformer works on the principle of",options:["electrostatic induction","electromagnetic induction","self-induction","conduction"],answer:1},
+    {question:"The unit of electric charge is",options:["Ampere","Volt","Coulomb","Ohm"],answer:2},
+    {question:"Total internal reflection occurs when light travels from",options:["air to glass","glass to air at an angle greater than critical angle","glass to air at any angle","air to water"],answer:1},
+    {question:"The pitch of a sound depends on its",options:["amplitude","frequency","velocity","wavelength"],answer:1},
+    {question:"A machine with efficiency less than 1 is called",options:["ideal machine","perfect machine","real machine","simple machine"],answer:2},
+    {question:"The force that opposes motion between two surfaces in contact is called",options:["gravitational force","frictional force","magnetic force","electrostatic force"],answer:1},
+    {question:"The unit of power is",options:["Joule","Watt","Newton","Pascal"],answer:1},
+    {question:"A body in simple harmonic motion has maximum velocity at",options:["maximum displacement","equilibrium position","amplitude","extreme position"],answer:1},
+    {question:"The specific heat capacity of water is",options:["420 J/kg·K","4200 J/kg·K","42 J/kg·K","42000 J/kg·K"],answer:1},
+    {question:"An ammeter is connected in a circuit",options:["in parallel","in series","either series or parallel","neither"],answer:1},
+    {question:"The image formed by a plane mirror is",options:["real and inverted","virtual and erect","real and erect","virtual and inverted"],answer:1},
+    {question:"The work done by a force is given by",options:["F × d","F/d","F + d","F - d"],answer:0},
+    {question:"A satellite in geostationary orbit completes one revolution in",options:["1 hour","12 hours","24 hours","48 hours"],answer:2},
+    {question:"The unit of pressure is",options:["Newton","Pascal","Joule","Watt"],answer:1},
+    {question:"The refractive index of a medium is defined as",options:["speed of light in medium / speed in vacuum","speed in vacuum / speed in medium","wavelength in medium / wavelength in vacuum","frequency in vacuum / frequency in medium"],answer:1},
+    {question:"A body moving in a circular path experiences",options:["no acceleration","centripetal acceleration","tangential acceleration only","linear acceleration"],answer:1},
+    {question:"The half-life of a radioactive substance is the time taken for",options:["all atoms to decay","half the atoms to decay","quarter to decay","double to decay"],answer:1},
+    {question:"The unit of capacitance is",options:["Ohm","Farad","Henry","Tesla"],answer:1},
+    {question:"Newton's first law of motion is also called the law of",options:["acceleration","inertia","action and reaction","gravitation"],answer:1},
+    {question:"The energy stored in a stretched spring is",options:["kinetic energy","potential energy","thermal energy","chemical energy"],answer:1},
+    {question:"A voltmeter is connected in a circuit",options:["in series","in parallel","either","neither"],answer:1},
+    {question:"The critical angle is the angle of incidence in the denser medium for which the angle of refraction is",options:["0°","45°","90°","180°"],answer:2},
+    {question:"The unit of electric field strength is",options:["N/C","C/N","V/m","both N/C and V/m"],answer:3},
+    {question:"The Doppler effect is observed when there is",options:["relative motion between source and observer","only the source moves","only the observer moves","no motion"],answer:0},
+    {question:"The moment of a force about a point is given by",options:["F × d","F/d","F + d","F² × d"],answer:0},
+    {question:"A body floats in a liquid when its density is",options:["greater than the liquid","equal to the liquid","less than the liquid","twice the liquid"],answer:2},
+    {question:"The unit of magnetic flux is",options:["Tesla","Weber","Henry","Gauss"],answer:1},
+    {question:"The escape velocity from Earth is approximately",options:["8 km/s","11.2 km/s","15 km/s","20 km/s"],answer:1},
+    {question:"The wavelength of a wave is related to its velocity and frequency by",options:["v = fλ","v = f/λ","v = λ/f","v = f + λ"],answer:0},
+    {question:"The coefficient of restitution is defined as",options:["ratio of relative velocity of separation to approach","ratio of approach to separation","sum of velocities","difference of velocities"],answer:0},
+    {question:"A photon is a quantum of",options:["matter","energy","momentum","charge"],answer:1},
+    {question:"The unit of inductance is",options:["Farad","Henry","Ohm","Tesla"],answer:1},
+    {question:"The latent heat of fusion is the heat required to",options:["melt a solid at constant temperature","boil a liquid","raise temperature by 1°C","freeze a liquid"],answer:0},
+    {question:"The resolving power of a microscope depends on",options:["wavelength of light used","magnification","focal length","aperture only"],answer:0},
+    {question:"An electric motor converts",options:["electrical energy to mechanical energy","mechanical energy to electrical energy","heat to electrical energy","light to electrical energy"],answer:0},
+    {question:"The Stefan-Boltzmann law states that the power radiated by a black body is proportional to",options:["T","T²","T³","T⁴"],answer:3},
+    {question:"The de Broglie wavelength of a particle is given by",options:["h/mv","mv/h","h/m","h/v"],answer:0},
+    {question:"The unit of radioactivity is",options:["Joule","Becquerel","Watt","Newton"],answer:1}
+];
+
+const englishQuestions = [
+    {question:"Choose the word nearest in meaning to BENEVOLENT",options:["malevolent","kind","cruel","selfish"],answer:1},
+    {question:"Choose the antonym of PERNICIOUS",options:["harmful","beneficial","destructive","deadly"],answer:1},
+    {question:"The boy was ABSENT from school yesterday. The word in capital letters is a/an",options:["verb","adjective","noun","adverb"],answer:1},
+    {question:"Choose the correct spelling",options:["accomodate","accommodate","acommodate","accommmodate"],answer:1},
+    {question:"The soldiers ADVANCED towards the enemy. The word in capital letters is a/an",options:["noun","verb","adjective","adverb"],answer:1},
+    {question:"Choose the correct sentence",options:["She don't like rice","She doesn't likes rice","She doesn't like rice","She don't likes rice"],answer:2},
+    {question:"The book is ______ the table",options:["in","on","at","under"],answer:1},
+    {question:"Choose the word that best completes the sentence: The man was charged ______ murder",options:["for","with","of","on"],answer:1},
+    {question:"The opposite of GENEROUS is",options:["stingy","kind","benevolent","charitable"],answer:0},
+    {question:"Choose the synonym of ELOQUENT",options:["silent","inarticulate","articulate","dumb"],answer:2},
+    {question:"The child was bitten by a snake. The underlined expression is a",options:["simple sentence","compound sentence","complex sentence","phrase"],answer:0},
+    {question:"Choose the correct option: Neither the teacher nor the students ______ present",options:["was","were","is","are"],answer:1},
+    {question:"The word OMNIPOTENT means",options:["all-knowing","all-powerful","ever-present","everlasting"],answer:1},
+    {question:"Choose the correct spelling",options:["occurence","occurrence","occurance","occurrance"],answer:1},
+    {question:"The man is known for his INTEGRITY. The word in capital letters is a/an",options:["abstract noun","concrete noun","proper noun","collective noun"],answer:0},
+    {question:"Choose the sentence with the correct punctuation",options:["What a beautiful day","What a beautiful day!","What a beautiful day.","What a beautiful day?"],answer:1},
+    {question:"The synonym of ABUNDANT is",options:["scarce","plentiful","rare","meager"],answer:1},
+    {question:"Choose the correct option: One of the boys ______ lost his book",options:["have","has","had","having"],answer:1},
+    {question:"The antonym of TRANSPARENT is",options:["clear","opaque","visible","obvious"],answer:1},
+    {question:"The word MELANCHOLY means",options:["joyful","sad","angry","excited"],answer:1},
+    {question:"Choose the correct sentence",options:["He has went to school","He has gone to school","He have gone to school","He had went to school"],answer:1},
+    {question:"The teacher asked the students to ______ their books",options:["bring","take","carry","fetch"],answer:0},
+    {question:"Choose the word nearest in meaning to PRUDENT",options:["careless","wise","foolish","reckless"],answer:1},
+    {question:"The opposite of VIGOROUS is",options:["strong","energetic","weak","active"],answer:2},
+    {question:"Choose the correct option: If I ______ you, I would study harder",options:["am","was","were","be"],answer:2},
+    {question:"The word EPITOME means",options:["example","opposite","enemy","beginning"],answer:0},
+    {question:"Choose the correct spelling",options:["seperate","separate","seperete","separete"],answer:1},
+    {question:"The sentence 'The boy kicked the ball' is in the",options:["passive voice","active voice","past continuous","present perfect"],answer:1},
+    {question:"Choose the antonym of HASTY",options:["quick","slow","fast","rapid"],answer:1},
+    {question:"The synonym of CONCISE is",options:["lengthy","brief","wordy","verbose"],answer:1},
+    {question:"Choose the correct sentence",options:["Between you and I","Between you and me","Between I and you","Between me and you"],answer:1},
+    {question:"The word LUCID means",options:["clear","confusing","dark","dim"],answer:0},
+    {question:"Choose the correct option: The committee ______ divided on the issue",options:["is","are","was","were"],answer:0},
+    {question:"The opposite of BARREN is",options:["dry","fertile","empty","desert"],answer:1},
+    {question:"Choose the word that best completes the sentence: He was accused ______ stealing the money",options:["for","of","with","on"],answer:1},
+    {question:"The synonym of DILIGENT is",options:["lazy","hardworking","careless","negligent"],answer:1},
+    {question:"Choose the correct spelling",options:["definately","definitely","definetely","definatly"],answer:1},
+    {question:"The word OSTENTATIOUS means",options:["modest","showy","simple","humble"],answer:1},
+    {question:"Choose the correct option: Neither John nor his friends ______ coming",options:["is","are","was","were"],answer:1},
+    {question:"The antonym of PRECIOUS is",options:["valuable","worthless","expensive","rare"],answer:1},
+    {question:"Choose the sentence with correct subject-verb agreement",options:["The news are good","The news is good","The news were good","The news be good"],answer:1},
+    {question:"The word INCREDIBLE means",options:["believable","unbelievable","possible","probable"],answer:1},
+    {question:"Choose the correct option: She prefers rice ______ beans",options:["than","to","from","over"],answer:1},
+    {question:"The synonym of FURIOUS is",options:["calm","angry","peaceful","gentle"],answer:1},
+    {question:"Choose the correct sentence",options:["The book is mine","The book is my","The book is me","The book is I"],answer:0},
+    {question:"The word AMICABLE means",options:["hostile","friendly","unfriendly","aggressive"],answer:1},
+    {question:"Choose the correct option: The boy ______ the ball over the fence",options:["throwed","threw","throw","thrown"],answer:1},
+    {question:"The antonym of ANCIENT is",options:["old","modern","antique","aged"],answer:1},
+    {question:"Choose the word nearest in meaning to SCRUTINY",options:["glance","examination","ignore","neglect"],answer:1},
+    {question:"The sentence 'The ball was kicked by the boy' is in the",options:["active voice","passive voice","present tense","future tense"],answer:1},
+    {question:"Choose the correct spelling",options:["occassion","occasion","ocasion","occasione"],answer:1},
+    {question:"The word RESILIENT means",options:["fragile","strong and able to recover quickly","weak","delicate"],answer:1}
+];
+
+const chemistryQuestions = [
+    {question:"The atomic number of an element is equal to the number of",options:["neutrons","protons","electrons in the outer shell","nucleons"],answer:1},
+    {question:"Isotopes of an element have the same number of",options:["neutrons but different protons","protons but different neutrons","electrons but different protons","protons but different electrons"],answer:1},
+    {question:"The pH of a neutral solution is",options:["0","7","14","1"],answer:1},
+    {question:"A catalyst is a substance that",options:["increases the rate of reaction and is consumed","increases the rate of reaction but is not consumed","decreases the rate of reaction","stops the reaction"],answer:1},
+    {question:"The chemical formula for water is",options:["HO","H₂O","H₂O₂","OH"],answer:1},
+    {question:"An acid is a substance that",options:["donates protons","accepts protons","donates electrons","accepts electrons"],answer:0},
+    {question:"The gas evolved when zinc reacts with dilute hydrochloric acid is",options:["oxygen","hydrogen","chlorine","nitrogen"],answer:1},
+    {question:"The process of converting iron ore to iron in a blast furnace is called",options:["roasting","smelting","calcination","distillation"],answer:1},
+    {question:"The molecular mass of NaCl (Na=23, Cl=35.5) is",options:["35.5","58.5","23","12"],answer:1},
+    {question:"A solution that contains the maximum amount of solute at a given temperature is called",options:["dilute solution","saturated solution","unsaturated solution","supersaturated solution"],answer:1},
+    {question:"The periodic table was arranged by",options:["Dalton","Mendeleev","Rutherford","Bohr"],answer:1},
+    {question:"The type of bond formed between two chlorine atoms is",options:["ionic bond","covalent bond","metallic bond","hydrogen bond"],answer:1},
+    {question:"The oxidation state of oxygen in most compounds is",options:["-1","-2","+1","+2"],answer:1},
+    {question:"The process of adding chlorine to water to kill bacteria is called",options:["filtration","sedimentation","chlorination","distillation"],answer:2},
+    {question:"The empirical formula of a compound shows",options:["the actual number of atoms","the simplest whole number ratio of atoms","the molecular mass","the structural arrangement"],answer:1},
+    {question:"An exothermic reaction is one in which",options:["heat is absorbed","heat is released","no heat change occurs","light is absorbed"],answer:1},
+    {question:"The gas used in the Haber process for manufacturing ammonia is",options:["oxygen and hydrogen","nitrogen and hydrogen","nitrogen and oxygen","hydrogen and chlorine"],answer:1},
+    {question:"The number of moles in 36g of water (H=1, O=16) is",options:["1","2","3","4"],answer:1},
+    {question:"A reducing agent is a substance that",options:["accepts electrons","donates electrons","accepts protons","donates protons"],answer:1},
+    {question:"The electron configuration of sodium (atomic number 11) is",options:["2,8,1","2,8,2","2,8,8","2,8"],answer:0},
+    {question:"The type of reaction where two or more substances combine to form a single product is called",options:["decomposition","combination","displacement","double decomposition"],answer:1},
+    {question:"The molar volume of a gas at STP is",options:["11.2 dm³","22.4 dm³","33.6 dm³","44.8 dm³"],answer:1},
+    {question:"The pH scale ranges from",options:["0 to 10","0 to 14","1 to 10","1 to 14"],answer:1},
+    {question:"The process of separating a mixture of liquids with different boiling points is called",options:["filtration","distillation","crystallization","chromatography"],answer:1},
+    {question:"The chemical name for rust is",options:["iron(II) oxide","iron(III) oxide","hydrated iron(III) oxide","iron sulfate"],answer:2},
+    {question:"An electrolyte is a substance that",options:["conducts electricity in solid state","conducts electricity when molten or in solution","does not conduct electricity","is a metal"],answer:1},
+    {question:"The cathode in electrolysis is the electrode where",options:["oxidation occurs","reduction occurs","no reaction occurs","gases are evolved"],answer:1},
+    {question:"The noble gases are found in Group",options:["0","1","7","8"],answer:0},
+    {question:"The chemical formula for sulfuric acid is",options:["H₂SO₃","H₂SO₄","H₂S","HSO₄"],answer:1},
+    {question:"The process of converting vegetable oil to fat by hydrogenation is called",options:["saponification","hydrogenation","fermentation","esterification"],answer:1},
+    {question:"The functional group of alkanols is",options:["-COOH","-OH","-CHO","-CO-"],answer:1},
+    {question:"The IUPAC name of CH₃CH₂CH₃ is",options:["methane","ethane","propane","butane"],answer:2},
+    {question:"Avogadro's number is approximately",options:["6.02 × 10²¹","6.02 × 10²²","6.02 × 10²³","6.02 × 10²⁴"],answer:2},
+    {question:"The oxidation state of chlorine in NaCl is",options:["-1","+1","0","-2"],answer:0},
+    {question:"A base is a substance that",options:["tastes sour","turns blue litmus red","tastes bitter and turns red litmus blue","is insoluble in water"],answer:2},
+    {question:"The process of heating an ore in the absence of air to remove volatile impurities is called",options:["roasting","smelting","calcination","distillation"],answer:2},
+    {question:"The chemical formula for calcium carbonate is",options:["CaCO₂","CaCO₃","Ca(CO₃)₂","CaC₂O₄"],answer:1},
+    {question:"The gas that turns lime water milky is",options:["oxygen","hydrogen","carbon dioxide","nitrogen"],answer:2},
+    {question:"The bond angle in a water molecule is approximately",options:["90°","104.5°","120°","180°"],answer:1},
+    {question:"The process of coating iron with zinc to prevent rusting is called",options:["painting","galvanization","electroplating","anodizing"],answer:1},
+    {question:"The relative atomic mass of an element is the ratio of",options:["mass of atom to mass of carbon-12 atom","mass of atom to 1/12 mass of carbon-12 atom","mass of molecule to mass of atom","mass of isotope to mass of element"],answer:1},
+    {question:"The chemical formula for ammonia is",options:["NH₂","NH₃","NH₄","N₂H₄"],answer:1},
+    {question:"An alkali is a base that is",options:["insoluble in water","soluble in water","a solid","a gas"],answer:1},
+    {question:"The process of converting starch to glucose is called",options:["fermentation","hydrolysis","distillation","esterification"],answer:1},
+    {question:"The element with atomic number 8 is",options:["nitrogen","oxygen","fluorine","carbon"],answer:1},
+    {question:"The law of conservation of mass states that",options:["mass can be created","mass can be destroyed","mass is neither created nor destroyed in a chemical reaction","mass increases in a reaction"],answer:2},
+    {question:"The chemical formula for rust is",options:["FeO","Fe₂O₃","Fe₃O₄·nH₂O","FeS"],answer:2},
+    {question:"The process of adding water to an acid is called",options:["dilution","neutralization","hydrolysis","saponification"],answer:0},
+    {question:"The gas law that states P ∝ 1/V at constant temperature is",options:["Boyle's law","Charles's law","Gay-Lussac's law","Avogadro's law"],answer:0},
+    {question:"The functional group of alkanoic acids is",options:["-OH","-CHO","-COOH","-CO-"],answer:2},
+    {question:"The number of electrons in the third shell of an atom is maximum",options:["2","8","18","32"],answer:2},
+    {question:"The process of separating a mixture using a solvent is called",options:["filtration","extraction","distillation","evaporation"],answer:1}
+];
+
+// ===================== GLOBAL STATE =====================
+
+let questions = [];
+let currentIndex = 0;
+let totalSeconds = 120 * 60;
+let timerInterval;
+let subjectOrder = [];
+let currentSubjectIndex = 0;
+let subjectRanges = {};
+
+const SUBJECT_DATA = {
+    "Mathematics": { questions: mathQuestions, color: "#006400" },
+    "Physics": { questions: physicsQuestions, color: "#1565c0" },
+    "English": { questions: englishQuestions, color: "#e65100" },
+    "Chemistry": { questions: chemistryQuestions, color: "#6a1b9a" }
+};
+
+// ===================== SETUP FUNCTIONS =====================
+
+function toggleSubject(card) {
+    card.classList.toggle('selected');
+    updateOrderDisplay();
+}
+
+function updateOrderDisplay() {
+    const selected = document.querySelectorAll('.subject-card.selected');
+    const orderDiv = document.getElementById('selectedOrder');
+    const orderSection = document.getElementById('orderSection');
+    const startBtn = document.getElementById('startBtn');
+
+    if (selected.length > 0) {
+        orderSection.style.display = 'block';
+        let order = [];
+        selected.forEach(card => order.push(card.dataset.subject));
+        orderDiv.innerHTML = order.map((s, i) => `<b>${i+1}.</b> ${s}`).join(' &nbsp;|&nbsp; ');
+        startBtn.disabled = false;
+    } else {
+        orderSection.style.display = 'none';
+        startBtn.disabled = true;
+    }
+}
+
+function clearOrder() {
+    document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('selected'));
+    updateOrderDisplay();
+}
+
+function useDefaultOrder() {
+    document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('selected'));
+    ['Mathematics', 'Physics', 'English', 'Chemistry'].forEach(name => {
+        const card = document.querySelector(`[data-subject="${name}"]`);
+        if (card) card.classList.add('selected');
+    });
+    updateOrderDisplay();
+}
+
+// ===================== EXAM FUNCTIONS =====================
+
+function startExam() {
+    const selected = document.querySelectorAll('.subject-card.selected');
+    subjectOrder = [];
+    selected.forEach(card => subjectOrder.push(card.dataset.subject));
+
+    if (subjectOrder.length === 0) {
+        alert('Please select at least one subject!');
+        return;
+    }
+
+    questions = [];
+    subjectRanges = {};
+    let startIdx = 0;
+
+    subjectOrder.forEach(subject => {
+        const qData = SUBJECT_DATA[subject].questions;
+        let subjectQuestions = [];
+        for (let i = 0; i < 50; i++) {
+            let q = qData[i % qData.length];
+            subjectQuestions.push({
+                subject: subject,
+                question: q.question,
+                options: q.options,
+                answer: q.answer,
+                selected: null,
+                review: false,
+                globalIndex: startIdx + i
+            });
+        }
+        subjectRanges[subject] = { start: startIdx, end: startIdx + 49 };
+        questions = questions.concat(subjectQuestions);
+        startIdx += 50;
+    });
+
+    currentSubjectIndex = 0;
+    currentIndex = 0;
+
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("examContainer").style.display = "flex";
+
+    buildSubjectTabs();
+    buildNavPanel();
+    showQuestion();
+    startTimer();
+    updateSubjectInfo();
+}
+
+function buildSubjectTabs() {
+    const tabsDiv = document.getElementById('subjectTabs');
+    tabsDiv.innerHTML = '';
+
+    subjectOrder.forEach((subject, idx) => {
+        let btn = document.createElement('button');
+        btn.className = 'subject-tab' + (idx === 0 ? ' active' : '');
+        btn.innerText = subject;
+        btn.onclick = () => switchToSubject(idx);
+        btn.id = 'tab-' + idx;
+        tabsDiv.appendChild(btn);
+    });
+}
+
+function switchToSubject(idx) {
+    currentSubjectIndex = idx;
+    const subject = subjectOrder[idx];
+    currentIndex = subjectRanges[subject].start;
+
+    // Update tabs
+    document.querySelectorAll('.subject-tab').forEach((tab, i) => {
+        tab.classList.remove('active');
+        if (i === idx) tab.classList.add('active');
+    });
+
+    showQuestion();
+    updateSubjectInfo();
+    updateNavPanel();
+}
+
+function buildNavPanel() {
+    let nav = document.getElementById("navContent");
+    nav.innerHTML = "";
+
+    subjectOrder.forEach(subject => {
+        let section = document.createElement('div');
+        section.className = 'subject-section';
+
+        let label = document.createElement('div');
+        label.className = 'subject-label';
+        label.innerText = subject;
+        label.style.color = SUBJECT_DATA[subject].color;
+        label.style.fontWeight = 'bold';
+        section.appendChild(label);
+
+        let range = subjectRanges[subject];
+        for (let i = range.start; i <= range.end; i++) {
+            let btn = document.createElement("button");
+            btn.innerText = (i - range.start + 1);
+            btn.onclick = () => goToQuestion(i);
+            btn.id = "nav" + i;
+            if (questions[i].selected !== null) btn.classList.add("answered");
+            if (i === currentIndex) btn.classList.add("current");
+            if (questions[i].review) btn.classList.add("review");
+            section.appendChild(btn);
+        }
+        nav.appendChild(section);
+    });
+}
+
+function updateNavPanel() {
+    questions.forEach((q, i) => {
+        let btn = document.getElementById("nav" + i);
+        if (!btn) return;
+        btn.className = "";
+        if (i === currentIndex) btn.classList.add("current");
+        if (q.selected !== null) btn.classList.add("answered");
+        if (q.review) btn.classList.add("review");
+    });
+}
+
+function updateSubjectInfo() {
+    const q = questions[currentIndex];
+    const range = subjectRanges[q.subject];
+    const subjectIdx = currentIndex - range.start + 1;
+
+    document.getElementById('currentSubjectName').innerText = q.subject;
+    document.getElementById('currentSubjectName').style.color = SUBJECT_DATA[q.subject].color;
+    document.getElementById('subjectProgress').innerText = `Question ${subjectIdx} of 50`;
+
+    // Check if all questions in current subject are answered
+    let allAnswered = true;
+    for (let i = range.start; i <= range.end; i++) {
+        if (questions[i].selected === null) {
+            allAnswered = false;
+            break;
+        }
+    }
+
+    const finishBtn = document.getElementById('finishSubjectBtn');
+    const submitBtn = document.getElementById('submitExamBtn');
+
+    if (currentSubjectIndex === subjectOrder.length - 1) {
+        finishBtn.style.display = 'none';
+        submitBtn.style.display = 'inline-block';
+    } else {
+        finishBtn.style.display = 'inline-block';
+        submitBtn.style.display = 'none';
+        finishBtn.innerText = allAnswered ? `Finish ${q.subject} ✓` : `Finish ${q.subject}`;
+        finishBtn.className = allAnswered ? 'finishBtn finish-subject-btn' : 'finishBtn';
+    }
+
+    // Update tab completion status
+    subjectOrder.forEach((subj, idx) => {
+        let r = subjectRanges[subj];
+        let completed = true;
+        for (let i = r.start; i <= r.end; i++) {
+            if (questions[i].selected === null) { completed = false; break; }
+        }
+        let tab = document.getElementById('tab-' + idx);
+        if (completed) tab.classList.add('completed');
+        else tab.classList.remove('completed');
+    });
+}
+
+function showQuestion() {
+    let q = questions[currentIndex];
+    let area = document.getElementById("questionArea");
+
+    area.innerHTML = `
+    <div class="question-box">
+    <b>Question ${currentIndex - subjectRanges[q.subject].start + 1} of 50 — ${q.subject}</b><br><br>
+    <div class="question-text">${q.question}</div>
+    <div>
+    ${q.options.map((opt, i) =>
+        `<div class="option ${q.selected===i?'selected':''}" onclick="selectAnswer(${i})">
+        <input type="radio" name="option" value="${i}" ${q.selected===i?"checked":""} onchange="selectAnswer(${i})">
+        <span class="option-label">${String.fromCharCode(65+i)}.</span> ${opt}
+        </div>`).join("")}
+    </div>
+    </div>
+    `;
+
+    updateNavPanel();
+    updateSubjectInfo();
+}
+
+function selectAnswer(val) {
+    questions[currentIndex].selected = val;
+    saveProgress();
+    showQuestion();
+}
+
+function markForReview() {
+    questions[currentIndex].review = !questions[currentIndex].review;
+    saveProgress();
+    updateNavPanel();
+}
+
+function nextQuestion() {
+    const range = subjectRanges[questions[currentIndex].subject];
+    if (currentIndex < range.end) {
+        currentIndex++;
+        showQuestion();
+    }
+}
+
+function prevQuestion() {
+    const range = subjectRanges[questions[currentIndex].subject];
+    if (currentIndex > range.start) {
+        currentIndex--;
+        showQuestion();
+    }
+}
+
+function goToQuestion(i) {
+    // Find which subject this question belongs to
+    for (let idx = 0; idx < subjectOrder.length; idx++) {
+        let subj = subjectOrder[idx];
+        let r = subjectRanges[subj];
+        if (i >= r.start && i <= r.end) {
+            currentSubjectIndex = idx;
+            currentIndex = i;
+
+            // Update tabs
+            document.querySelectorAll('.subject-tab').forEach((tab, ti) => {
+                tab.classList.remove('active');
+                if (ti === idx) tab.classList.add('active');
+            });
+
+            showQuestion();
+            updateSubjectInfo();
+            break;
+        }
+    }
+}
+
+function finishSubject() {
+    const currentSubject = subjectOrder[currentSubjectIndex];
+    const range = subjectRanges[currentSubject];
+
+    // Check for unanswered questions
+    let unanswered = [];
+    for (let i = range.start; i <= range.end; i++) {
+        if (questions[i].selected === null) unanswered.push(i - range.start + 1);
+    }
+
+    if (unanswered.length > 0) {
+        if (!confirm(`${currentSubject} has ${unanswered.length} unanswered question(s): #${unanswered.join(', ')}.\n\nDo you still want to finish this subject and move to the next?`)) {
+            return;
+        }
+    }
+
+    if (currentSubjectIndex < subjectOrder.length - 1) {
+        switchToSubject(currentSubjectIndex + 1);
+    }
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        totalSeconds--;
+        let min = Math.floor(totalSeconds / 60);
+        let sec = totalSeconds % 60;
+        document.getElementById("time").innerText =
+            min + ":" + (sec < 10 ? "0" + sec : sec);
+
+        if (totalSeconds <= 300) {
+            document.getElementById("time").style.color = "#ff4444";
+        }
+
+        if (totalSeconds <= 0) {
+            clearInterval(timerInterval);
+            submitExam();
+        }
+
+        saveProgress();
+    }, 1000);
+}
+
+function submitExam() {
+    clearInterval(timerInterval);
+
+    let score = 0;
+    let breakdown = {};
+    let totalPerSubject = {};
+
+    subjectOrder.forEach(s => { breakdown[s] = 0; totalPerSubject[s] = 0; });
+
+    questions.forEach(q => {
+        totalPerSubject[q.subject]++;
+        if (q.selected === q.answer) {
+            score++;
+            breakdown[q.subject]++;
+        }
+    });
+
+    let totalQuestions = questions.length;
+    let percentage = ((score / totalQuestions) * 100).toFixed(1);
+
+    let breakdownRows = subjectOrder.map(s => 
+        `<tr><td style="text-align:left; font-weight:bold;">${s}</td><td>${breakdown[s]}</td><td>${totalPerSubject[s]}</td><td>${((breakdown[s]/totalPerSubject[s])*100).toFixed(1)}%</td></tr>`
+    ).join('');
+
+    let resultHTML = `
+    <div class="result-overlay" id="resultOverlay">
+    <div class="result-box">
+    <h2>🎓 Exam Complete!</h2>
+    <div class="score-display">${score}/${totalQuestions}</div>
+    <p style="font-size:20px; color:#666; margin:10px 0;">${percentage}%</p>
+
+    <table class="breakdown-table">
+    <tr><th>Subject</th><th>Correct</th><th>Total</th><th>%</th></tr>
+    ${breakdownRows}
+    <tr style="background:#006400; color:white; font-weight:bold;">
+    <td>TOTAL</td><td>${score}</td><td>${totalQuestions}</td><td>${percentage}%</td>
+    </tr>
+    </table>
+
+    <button onclick="location.reload()" class="startBtn" style="padding:12px 40px; font-size:16px; margin-top:15px;">Start New Exam</button>
+    </div>
+    </div>
+    `;
+
+    document.body.innerHTML = resultHTML;
+    localStorage.removeItem("cbtProgress_v2");
+}
+
+function saveProgress() {
+    let data = {
+        questions: questions,
+        currentIndex: currentIndex,
+        currentSubjectIndex: currentSubjectIndex,
+        totalSeconds: totalSeconds,
+        subjectOrder: subjectOrder,
+        subjectRanges: subjectRanges
+    };
+    localStorage.setItem("cbtProgress_v2", JSON.stringify(data));
+}
+
+function loadProgress() {
+    let saved = localStorage.getItem("cbtProgress_v2");
+    if (saved) {
+        let data = JSON.parse(saved);
+        if (data.questions && data.questions.length > 0) {
+            questions = data.questions;
+            currentIndex = data.currentIndex || 0;
+            currentSubjectIndex = data.currentSubjectIndex || 0;
+            totalSeconds = data.totalSeconds || (120 * 60);
+            subjectOrder = data.subjectOrder || [];
+            subjectRanges = data.subjectRanges || {};
+
+            document.getElementById("setup").style.display = "none";
+            document.getElementById("examContainer").style.display = "flex";
+
+            buildSubjectTabs();
+            buildNavPanel();
+            showQuestion();
+            startTimer();
+
+            // Restore active tab
+            document.querySelectorAll('.subject-tab').forEach((tab, i) => {
+                tab.classList.remove('active');
+                if (i === currentSubjectIndex) tab.classList.add('active');
+            });
+        }
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (document.getElementById('examContainer').style.display === 'flex') {
+        if (e.key === 'ArrowRight') nextQuestion();
+        if (e.key === 'ArrowLeft') prevQuestion();
+        if (e.key >= '1' && e.key <= '4') {
+            selectAnswer(parseInt(e.key) - 1);
+        }
+    }
+});
+
+// Load progress on page load
+window.onload = function() {
+    loadProgress();
+};
+
+</script>
+
+</body>
+</html>
